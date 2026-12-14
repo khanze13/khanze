@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Интерактивное расписание — Политехнический колледж СахГУ</title>
+<style>
+:root{--bg:#04070a;--panel:#0a1410;--accent:#00ff9d;--dim:#7dffb8;
+      --text:#c9f7dd;--line:#123d2b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);
+     font-family:'Courier New',Courier,monospace;min-height:100vh;
+     padding:24px;position:relative}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;
+     background:repeating-linear-gradient(0deg,rgba(0,255,157,.03) 0 1px,
+     transparent 1px 3px)}
+.wrap{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;
+     border:1px solid var(--line);padding:10px 16px;
+     background:rgba(0,255,157,.04);font-size:13px;letter-spacing:1px}
+.topbar .dot{color:var(--accent);animation:blink 1.2s infinite}
+h1{color:var(--accent);text-shadow:0 0 12px rgba(0,255,157,.6);
+     margin:28px 0 8px;font-size:26px;text-align:center}
+.sub{color:var(--dim);margin-bottom:32px;text-align:center}
+.cursor::after{content:"\25AE";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btnrow{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;
+     margin:10px 0 20px}
+.btn{display:block;padding:22px 28px;border:1px solid var(--accent);
+     color:var(--accent);text-decoration:none;font-size:20px;
+     letter-spacing:2px;text-align:center;min-width:260px;
+     background:linear-gradient(180deg,rgba(0,255,157,.08),
+     rgba(0,255,157,.02));transition:.2s}
+.btn small{display:block;color:var(--dim);font-size:12px;margin-top:6px;
+     letter-spacing:1px}
+.btn:hover{background:var(--accent);color:#02120a;
+     box-shadow:0 0 24px rgba(0,255,157,.5)}
+.card{border:1px solid var(--line);background:var(--panel);padding:20px;
+     margin-top:24px;overflow-x:auto}
+.sched{width:100%;border-collapse:collapse;font-size:14px}
+.sched td,.sched th{border:1px solid var(--line);padding:8px 10px;
+     text-align:center;vertical-align:middle}
+.sched th{background:rgba(0,255,157,.08);color:var(--accent)}
+.sched tr:hover td{background:rgba(0,255,157,.05)}
+.plaque{display:inline-block;border:1px solid var(--accent);color:var(--accent);
+     padding:8px 18px;letter-spacing:2px;font-size:14px;margin:6px auto 4px;
+     background:rgba(0,255,157,.05)}
+.plaquebox{text-align:center}
+.note{color:var(--dim);margin:10px 0 4px;text-align:center}
+.back{display:inline-block;margin-top:24px;color:var(--accent);
+     border:1px solid var(--accent);padding:10px 18px;
+     text-decoration:none;letter-spacing:2px}
+.back:hover{background:var(--accent);color:#02120a}
+.meta{color:var(--dim);font-size:12px;margin-top:20px;text-align:center}
+.err{border:1px solid #ff5555;color:#ff8080;padding:16px;
+     background:rgba(255,85,85,.06);margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><span>SAKHGU // POLYTECH // SCHEDULE TERMINAL</span><span><span class="dot">●</span> SYSTEM ONLINE</span></div>
+  <h1 class="cursor">Привет! Это интерактивное расписание</h1>
+  <p class="sub">// выбери свою группу, чтобы открыть расписание на неделю</p>
+  <div class="btnrow">
+    <a class="btn" href="sa_09_25.html">СА-09-25<small>2 КУРС &middot; политехнический колледж</small></a>
+    <a class="btn" href="sa_11_26.html">СА-11-26<small>1 КУРС &middot; политехнический колледж</small></a>
+  </div>
+  <p class="meta">данные: sakhgu.ru &middot; обновлено: 14.12.2026 19:59 (UTC+11)</p>
+</div>
+</body>
+</html>
