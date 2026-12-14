@@ -26,6 +26,7 @@ jobs:
         run: |
           pip install --upgrade pip  # Обновляем pip
           pip install -r requirements.txt
+           pip list  # Добавили вывод списка установленных пакетов
 
       - name: Generate pages
         run: python update_schedule.py
