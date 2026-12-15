@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.11.x'
 
-      - **Install dependencies
+      - name: Install dependencies
         run: |
           pip install --upgrade pip
           pip install -r requirements.txt
@@ -35,13 +35,11 @@ jobs:
         run: |
           git pull --rebase
           git config user.name "github-actions[bot]"
-          git config user.email "41898982+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html sa_09_25.html sa_11_26.html
-          if ! git diff -- final; then
+          if ! git diff --cached --quiet; then
             git commit -m "auto: update schedule"
             git push
           else
-            - name: Set up Python
-              uses: actions/setup-python@v5
-              with:
-                python-version: '3.11.x'
+            echo "No changes - nothing to commit"
+          fi
