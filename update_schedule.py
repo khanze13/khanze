@@ -2,13 +2,8 @@
 """
 update_schedule.py — обновляет расписание групп, скачивая его с sakhgu.ru.
 
-Логика:
-  1. Качает страницу расписания СахГУ с повторами (сайт иногда отдаёт 502).
-  2. Ищет в выпадающем списке ID нужных групп по названиям из GROUPS.
-  3. Качает страницу каждой группы (?group=ID) и вытаскивает оттуда таблицы.
-  4. Собирает готовые HTML-страницы в дизайне сайта и записывает их.
-Если сайт недоступен или группу не нашли — старые страницы остаются,
-скрипт завершается успешно (exit 0), чтобы Actions не падал.
+Важно: у СахГУ в пути страницы расписания есть пробел (studentam%20/raspisaniye/).
+Без него сервер отвечает 502 — поэтому адрес ниже менять нельзя.
 """
 
 import re
@@ -19,24 +14,21 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
 
-BASE_URL = "https://sakhgu.ru/studentam/raspisaniye/"
+BASE_URL = "https://sakhgu.ru/studentam%20/raspisaniye/"
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
 
 # --- НАСТРОЙКИ ГРУПП -------------------------------------------------------
-# aliases: под какими названиями группа может числиться на сайте СахГУ.
-# Если ни один алиас не найдётся — скрипт напечатает в лог весь список групп
-# (строки [DIAG]), и мы подставим точное название сюда.
 GROUPS = [
     dict(
         title="СА-09-25",
         course="2 курс",
-        aliases=["СнТ-09-25", "СнТ-09-25-А", "СА-09-25"],
+        aliases=["СА-09-25", "СнТ-09-25-А", "СнТ-09-25"],
         out="sa_09_25.html",
     ),
     dict(
         title="СА-11-26",
         course="1 курс",
-        aliases=["СнТ-11-26", "СнТ-09-26", "СА-11-26"],
+        aliases=["СА-11-26", "СнТ-11-26"],
         out="sa_11_26.html",
     ),
 ]
@@ -44,7 +36,7 @@ GROUPS = [
 TZ = timezone(timedelta(hours=11))  # Южно-Сахалинск, UTC+11
 
 
-def download(url, attempts=5, pause=120):
+def download(url, attempts=4, pause=60):
     """Скачивает URL с повторами. Возвращает текст страницы или None."""
     last_err = None
     for i in range(1, attempts + 1):
@@ -82,10 +74,16 @@ def list_options(html):
 
 
 def find_group(option_list, aliases):
+    # сначала ищем точное совпадение, потом подстроку
     for value, name in option_list:
+        name_clean = " ".join(name.split())
+        if name_clean in aliases:
+            return value, name_clean
+    for value, name in option_list:
+        name_clean = " ".join(name.split())
         for alias in aliases:
-            if alias.lower() in name.lower():
-                return value, name
+            if alias in name_clean:
+                return value, name_clean
     return None, None
 
 
@@ -174,7 +172,7 @@ def main():
     print("[INFO] скачиваю страницу расписания СахГУ...")
     index_html = download(BASE_URL)
     if index_html is None:
-        sys.exit(0)  # сайт лежит — старые страницы остаются, Actions зелёный
+        sys.exit(0)  # сайт недоступен — старые страницы остаются, Actions зелёный
 
     options = list_options(index_html)
     print(f"[INFO] в списках найдено вариантов: {len(options)}")
